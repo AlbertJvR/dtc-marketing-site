@@ -9,7 +9,7 @@ contact form, deployed to **Cloudflare Pages**. Design decisions live in `CLAUDE
 | Path | What it is |
 |---|---|
 | `/` | Hero, the four service tiers, how we work, what to expect, Hutvista as featured work, founder block, CTA |
-| `/services` | One section per tier (`#websites`, `#web-applications`, `#bespoke-systems`, `#support`) + `#pricing` |
+| `/services` | One section per tier (`#websites`, `#web-applications`, `#ai-automation`, `#support`) + `#pricing` |
 | `/work` | Case studies — currently `#hutvista` only |
 | `/about` | The founder, how we build, what we build with |
 | `/contact` | Founder block + enquiry form → `POST /api/contact` (Pages Function → Postmark email) |

@@ -1,7 +1,8 @@
 # Deploy the Camel — marketing site
 
 The public site for **Deploy the Camel**, a one-person New Zealand software studio
-(websites → web applications → bespoke business systems → support and hosting).
+(website design and build → web applications and custom software → AI, automation and
+integration → support and hosting).
 Static Astro site + one Cloudflare Pages Function for the contact form, deployed to
 Cloudflare Pages at **https://deploythecamel.com**. Cloned from the Hutvista marketing
 site's stack; `README.md` is the ops record (local dev, env vars, Postmark, deploy).
@@ -35,11 +36,16 @@ This file is the design record. Add new decisions here; do not create separate p
      tiers, generous whitespace, no gradients/blobs/glassmorphism/emoji icons, `rounded-xl`
      at most, borders over shadows.
 4. **Site map** — `/` home, `/services` (anchors `websites`, `web-applications`,
-   `bespoke-systems`, `support`, `pricing`), `/work` (anchor `hutvista`), `/about`, `/contact`,
+   `ai-automation`, `support`, `pricing`), `/work` (anchor `hutvista`), `/about`, `/contact`,
    `404`. Nav: Services · Work · About · Contact; primary CTA everywhere is
    **"Start a project" → `/contact`**. No login link (this is a services company, not a product).
-5. **Service tiers** — the four in `SERVICES` (`src/config/site.ts`). The home cards,
-   footer, services page and the contact form's "project type" select all derive from it.
+5. **Service tiers** (reshaped 2026-10-26) — the four in `SERVICES` (`src/config/site.ts`):
+   website design and build; web applications and custom software (absorbs the former
+   "bespoke business systems"); AI, automation and integration; support and hosting. The home
+   cards, footer, services page and the contact form's "project type" select all derive from
+   it. The AI tier is described as an *offer* (use cases we would build), with the shipped
+   automation/integration work (scheduled jobs, email, imports/exports, document generation)
+   as its evidence; no shipped AI example is claimed.
 6. **Pricing** — no figures anywhere. `/services#pricing` explains: quoted in writing as part
    of the plan; fixed price for fixed scope; flat monthly support; no lock-in, client owns
    code, data and accounts. No GST wording.

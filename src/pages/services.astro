@@ -23,27 +23,28 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
   },
   'web-applications': {
     goodFor:
-      'A team that needs a tool it logs in to every day: a customer portal, an admin back-office, an internal app, or a software product you want to sell.',
-    get: [
-      'Sign-in with roles and two-factor authentication, so the right people see the right things.',
-      'A responsive interface that works on the laptop in the office and the phone on site.',
-      'An API designed to last, so a mobile app or an integration can come later without a rewrite.',
-      'Automated tests on the parts that matter, so changes can be made with confidence.',
-      'Clear documentation and a hand-over you can give to another developer, if you ever need to.',
-    ],
-    built: 'A .NET back end on PostgreSQL, a React and TypeScript front end, OAuth 2.0 / OpenID Connect sign-in, containerised and deployed to a cloud host.',
-  },
-  'bespoke-systems': {
-    goodFor:
-      'A business whose work doesn’t fit off-the-shelf software: bookings with their own rules, billing that follows how you actually charge, reports the accountant keeps asking for, data that lives in three spreadsheets today.',
+      'A business whose work doesn’t fit off-the-shelf software, or a team that needs one place to work from: a customer portal, an admin back-office, bookings with their own rules, billing that follows how you actually charge, the reports the accountant keeps asking for.',
     get: [
       'A system shaped around your process, not a process reshaped around the system.',
+      'Sign-in with roles and two-factor authentication, so the right people see the right things.',
       'Bookings, quoting, invoicing, receipts and reporting, with PDF and CSV output where you need it.',
-      'Transactional email (confirmations, invoices, reminders) sent from your own domain.',
+      'A responsive interface that works on the laptop in the office and the phone on site.',
       'Import of your existing records from spreadsheets or a previous system at go-live.',
-      'Multi-site or multi-tenant from day one if your business is structured that way.',
+      'Automated tests on the parts that matter, and documentation another developer could pick up.',
     ],
-    built: 'The same .NET, PostgreSQL and React stack as our web applications, with an event-driven core where the domain calls for it. Hutvista is one of these.',
+    built: 'A .NET back end on PostgreSQL, a React and TypeScript front end, OAuth 2.0 / OpenID Connect sign-in, containerised and deployed to a cloud host. Hutvista is one of these.',
+  },
+  'ai-automation': {
+    goodFor:
+      'A business where people spend hours moving information between systems by hand: re-keying orders, chasing confirmations, copying from email into spreadsheets, writing the same documents over and over.',
+    get: [
+      'Integrations between the systems you already use, so information is entered once and flows where it needs to go.',
+      'Scheduled jobs and automated workflows: reminders, confirmations, invoices and reports that go out on time without anyone remembering.',
+      'Document automation: data pulled out of PDFs, spreadsheets and Word files, and branded documents generated from your data.',
+      'AI where it earns its place: assistants that answer from your own documents, drafting and summarising, sorting and routing enquiries. A person stays in the loop for anything that matters.',
+      'An honest assessment first. If a plain automation does the job, you won’t be sold an AI one.',
+    ],
+    built: 'The same .NET and PostgreSQL stack, with background jobs and an event-driven core. AI features are built on current large-language-model APIs, behind clear rules about what they may and may not do.',
   },
   support: {
     goodFor:

@@ -8,7 +8,7 @@ export const TURNSTILE_SITE_KEY = import.meta.env.DTC_TURNSTILE_SITE_KEY ?? '';
 export const SITE_NAME = 'Deploy the Camel';
 export const SITE_TAGLINE = 'Software development, New Zealand';
 export const SITE_DESCRIPTION =
-  'Deploy the Camel builds the websites, web applications and business systems New Zealand businesses run on: tools that make the day-to-day easier and growth possible, built and supported here.';
+  'Deploy the Camel builds the websites, custom software and automation New Zealand businesses run on: tools that make the day-to-day easier and growth possible, built and supported here.';
 
 /** Primary nav (header + footer "Company" column). */
 export const NAV_LINKS = [
@@ -28,22 +28,22 @@ export const CTA = { label: 'Start a project', href: '/contact' } as const;
 export const SERVICES = [
   {
     id: 'websites',
-    title: 'Websites',
-    summary: 'Be found, look credible and turn visitors into enquiries, with a site that’s fast and easy to keep current.',
+    title: 'Website design and build',
+    summary: 'Be found, look credible and turn visitors into enquiries, with a site that’s fast, easy to update and built to last.',
   },
   {
     id: 'web-applications',
-    title: 'Web applications',
-    summary: 'Give your team and your customers one place to work from: portals, admin tools and products people log in to every day.',
+    title: 'Web applications and custom software',
+    summary: 'Replace the spreadsheets, whiteboards and re-typing with software that fits how you actually work: portals, admin tools, bookings, billing, reporting.',
   },
   {
-    id: 'bespoke-systems',
-    title: 'Bespoke business systems',
-    summary: 'Replace the spreadsheets, whiteboards and re-typing with one system that fits how you actually work: bookings, billing, reporting, all in one place.',
+    id: 'ai-automation',
+    title: 'AI, automation and integration',
+    summary: 'Take the repetitive work off your plate: connect the systems you already use, automate the hand-offs between them, and put AI to work where it genuinely saves time.',
   },
   {
     id: 'support',
-    title: 'Support & hosting',
+    title: 'Support and hosting',
     summary: 'Keep it running, secure and improving without having to think about it, on a simple monthly arrangement.',
   },
 ] as const;
