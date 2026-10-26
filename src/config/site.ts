@@ -8,7 +8,7 @@ export const TURNSTILE_SITE_KEY = import.meta.env.DTC_TURNSTILE_SITE_KEY ?? '';
 export const SITE_NAME = 'Deploy the Camel';
 export const SITE_TAGLINE = 'Software development, New Zealand';
 export const SITE_DESCRIPTION =
-  'Deploy the Camel is a New Zealand software studio. We design, build and run websites, web applications and bespoke business systems, and we stay around after launch.';
+  'Deploy the Camel builds the websites, web applications and business systems New Zealand businesses run on: tools that make the day-to-day easier and growth possible, built and supported here.';
 
 /** Primary nav (header + footer "Company" column). */
 export const NAV_LINKS = [
@@ -29,22 +29,22 @@ export const SERVICES = [
   {
     id: 'websites',
     title: 'Websites',
-    summary: 'A fast, well-built site that says what you do and brings enquiries in.',
+    summary: 'Be found, look credible and turn visitors into enquiries, with a site that’s fast and easy to keep current.',
   },
   {
     id: 'web-applications',
     title: 'Web applications',
-    summary: 'Customer portals, admin tools and software products your team logs in to every day.',
+    summary: 'Give your team and your customers one place to work from: portals, admin tools and products people log in to every day.',
   },
   {
     id: 'bespoke-systems',
     title: 'Bespoke business systems',
-    summary: 'The system your business actually runs on: bookings, billing, reporting, all fitted to how you work.',
+    summary: 'Replace the spreadsheets, whiteboards and re-typing with one system that fits how you actually work: bookings, billing, reporting, all in one place.',
   },
   {
     id: 'support',
     title: 'Support & hosting',
-    summary: 'We host, monitor and maintain what we build, on a simple monthly arrangement.',
+    summary: 'Keep it running, secure and improving without having to think about it, on a simple monthly arrangement.',
   },
 ] as const;
 
