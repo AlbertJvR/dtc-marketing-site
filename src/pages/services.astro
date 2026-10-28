@@ -8,7 +8,7 @@ import { SERVICES } from '@config/site';
  * has actually shipped (see CLAUDE.md → "Truth in copy"). `id` matches SERVICES so the
  * home cards, footer and contact form all point at the same anchors.
  */
-const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: string[]; built: string }> = {
+const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: string[]; example: string }> = {
   websites: {
     goodFor:
       'A business that needs a site that loads fast, reads well on a phone, and turns visitors into enquiries. Marketing sites, product landing pages, a brochure site for a venue or a trade.',
@@ -17,9 +17,9 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
       'Mobile-first layout, with real attention to type, spacing and contrast.',
       'A contact form that emails you, protected against spam, with no third-party form service.',
       'Search engine basics done properly: titles, descriptions, sitemap, structured data, social previews.',
-      'Hosted on Cloudflare’s network, close to your visitors, with free SSL and a custom domain.',
+      'Hosted on a global network close to your visitors, with SSL and your own domain included.',
     ],
-    built: 'Astro and Tailwind CSS, deployed to Cloudflare Pages. This site is built the same way.',
+    example: 'Say you run a trades business. Your site loads instantly on a phone, shows up for the searches that matter in your area, you can change the service pages yourself, and every enquiry lands in your inbox with the spam already filtered out.',
   },
   'web-applications': {
     goodFor:
@@ -32,7 +32,7 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
       'Import of your existing records from spreadsheets or a previous system at go-live.',
       'Automated tests on the parts that matter, and documentation another developer could pick up.',
     ],
-    built: 'A .NET back end on PostgreSQL, a React and TypeScript front end, OAuth 2.0 / OpenID Connect sign-in, containerised and deployed to a cloud host. Hutvista is one of these.',
+    example: 'Say you run a venue. Enquiries arrive in one pipeline instead of three inboxes, a booking is priced from your own rates in a click, the kitchen sees the week’s headcounts and dietary needs, and the invoice is raised from what actually happened. That is Hutvista, and it is live today.',
   },
   'ai-automation': {
     goodFor:
@@ -44,7 +44,7 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
       'AI where it earns its place: assistants that answer from your own documents, drafting and summarising, sorting and routing enquiries. A person stays in the loop for anything that matters.',
       'An honest assessment first. If a plain automation does the job, you won’t be sold an AI one.',
     ],
-    built: 'The same .NET and PostgreSQL stack, with background jobs and an event-driven core. AI features are built on current large-language-model APIs, behind clear rules about what they may and may not do.',
+    example: 'Say your team re-keys supplier invoices from PDF into the accounting system every week. The PDFs are read automatically, matched against the order, and queued for a person to approve. The exceptions become the only thing anyone has to look at.',
   },
   support: {
     goodFor:
@@ -55,7 +55,7 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
       'Small changes and fixes handled as part of the arrangement; larger pieces of work quoted separately.',
       'A named person to email, who already knows the system.',
     ],
-    built: 'Cloudflare for sites and edge, containerised cloud hosting for applications, Postmark for email delivery.',
+    example: 'Say a routine update breaks something on a Friday. We notice, fix it, and tell you what changed, and you never had to go looking for a developer who knows the system.',
   },
 };
 ---
@@ -120,8 +120,8 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
                   </ul>
                 </div>
                 <div>
-                  <h3 class="text-theme-xs font-semibold uppercase tracking-[0.14em] text-gray-500">How it’s built</h3>
-                  <p class="mt-3 text-base leading-7 text-gray-700">{d.built}</p>
+                  <h3 class="text-theme-xs font-semibold uppercase tracking-[0.14em] text-gray-500">For example</h3>
+                  <p class="mt-3 text-base leading-7 text-gray-700">{d.example}</p>
                 </div>
               </div>
             </div>

@@ -20,13 +20,9 @@ const HUTVISTA_BUILT = [
   'A per-camp brochure website wired straight into the booking system, plus the product’s own marketing site.',
 ] as const;
 
-const HUTVISTA_STACK = [
-  ['Back end', '.NET on PostgreSQL, containerised'],
-  ['Admin portal', 'React and TypeScript'],
-  ['Sign-in', 'OAuth 2.0 / OpenID Connect via our own identity server'],
-  ['Email', 'Postmark'],
-  ['Public sites', 'Astro on Cloudflare Pages'],
-] as const;
+/** Under the hood — verified against the Hutvista repositories, 2026-10-28. */
+const HUTVISTA_STACK =
+  '.NET on MongoDB, a React and TypeScript admin portal, Astro public sites, Docker, AWS for file storage, sign-in through our own OAuth 2.0 / OpenID Connect identity server, Postmark for email.';
 ---
 
 <BaseLayout
@@ -57,17 +53,6 @@ const HUTVISTA_STACK = [
             Booking, catering and billing software for camps and retreat venues in New Zealand.
           </p>
           <a href="https://hutvista.com" rel="noopener" class="link mt-4 inline-block text-theme-sm">hutvista.com</a>
-
-          <dl class="mt-10 divide-y divide-gray-200 border-y border-gray-200 text-theme-sm">
-            {
-              HUTVISTA_STACK.map(([k, v]) => (
-                <div class="grid grid-cols-[6rem_1fr] gap-4 py-3">
-                  <dt class="font-semibold text-gray-900">{k}</dt>
-                  <dd class="text-gray-600">{v}</dd>
-                </div>
-              ))
-            }
-          </dl>
         </div>
 
         <div class="space-y-10">
@@ -110,6 +95,11 @@ const HUTVISTA_STACK = [
               what lets one developer run a product this size.
             </p>
           </div>
+
+          <p class="border-t border-gray-200 pt-5 text-theme-sm leading-6 text-gray-500">
+            <span class="font-semibold text-gray-700">Under the hood:</span> {HUTVISTA_STACK}
+            {' '}<a href="/about#stack" class="link">More on what we build with</a>.
+          </p>
         </div>
       </div>
     </div>
