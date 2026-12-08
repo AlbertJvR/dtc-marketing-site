@@ -94,8 +94,8 @@ const pricingNumber = String(SECTIONS.length).padStart(2, '0');
           SECTIONS.map((item, i) => (
             <li>
               <a href={`#${item.id}`} class="group block h-full border-t border-gray-300 pt-3 transition hover:border-gray-900">
-                <span class="block text-theme-sm font-semibold tabular-nums text-brand-600 group-hover:font-bold group-focus-visible:font-bold">{String(i + 1).padStart(2, '0')}</span>
-                <span class="mt-1 block text-theme-sm font-semibold leading-6 text-gray-900 group-hover:font-bold group-focus-visible:font-bold">{item.title}</span>
+                <span class="block text-theme-sm font-medium tabular-nums text-brand-600 group-hover:font-bold group-focus-visible:font-bold">{String(i + 1).padStart(2, '0')}</span>
+                <span class="mt-1 block text-theme-sm font-medium leading-6 text-gray-900 group-hover:font-bold group-focus-visible:font-bold">{item.title}</span>
               </a>
             </li>
           ))
