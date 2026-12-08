@@ -56,7 +56,7 @@ This file is the design record. Add new decisions here; do not create separate p
    software and AI / automation / integration are **"Priced per project"**, with
    `/services#pricing` explaining that cost depends on scale and complexity and is fixed in
    the written plan. Do not add a figure or a range to the two project-priced tiers. Still:
-   fixed price for fixed scope; no lock-in, client owns code, data and accounts. No GST
+   fixed price for fixed scope; no lock-in (ownership wording: decision 16). No GST
    wording (see decision 15).
 7. **Truth in copy** — an internal rule for whoever writes the site, never stated on the
    page itself. Every claim on the site is backed by something actually shipped
@@ -110,6 +110,14 @@ This file is the design record. Add new decisions here; do not create separate p
     logo, but never present either as a service we lead with. **Not GST-registered** as of 2026-12-08: prices are stated as-is with no GST
     wording; when that changes, add "+ GST" to `price` in `SERVICES`, `/services#pricing`
     and `/faq`.
+16. **Ownership wording** (2026-12-09). Never write "the accounts are in your name": hosted
+    systems run on Deploy the Camel's own hosting accounts, which is what the support fee
+    pays for. The client always owns the **code** (once the project is paid for), their
+    **data and content**, and their **domain name** (registered to them; they pay the
+    renewal). On leaving, within the month's notice, we hand over the code and a full copy
+    of the data and help move the system to hosting of their choice. Paid third-party
+    services a system depends on (email sending, AI providers) are not mentioned on the
+    site; who holds those accounts is settled per project in the written plan.
 
 ## Working rules
 

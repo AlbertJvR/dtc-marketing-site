@@ -82,7 +82,7 @@ export const PROCESS = [
   {
     title: 'Go-live',
     body: 'We put it live, bring across your existing records where there are any, and walk your team through using it.',
-    leaveWith: 'The system running, the accounts in your name, and documentation another developer could pick up.',
+    leaveWith: 'The system running, your domain name registered to you, and documentation another developer could pick up.',
   },
   {
     title: 'Afterwards, if you want it',
