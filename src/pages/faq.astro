@@ -1,0 +1,162 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import CTABand from '@components/CTABand.astro';
+
+/**
+ * Questions clients ask before getting in touch. The commercial terms here (payment,
+ * warranty, notice, timelines) were confirmed by the user on 2026-12-08 and are recorded
+ * in CLAUDE.md → "Commercial terms"; change them there and here together.
+ */
+interface Question {
+  q: string;
+  a: string;
+  link?: { href: string; label: string };
+}
+const GROUPS: { id: string; title: string; questions: Question[] }[] = [
+  {
+    id: 'working-together',
+    title: 'Working together',
+    questions: [
+      {
+        q: 'Do I need to understand the technical side?',
+        a: 'No. You need to know your business and what is getting in the way. We explain every decision in plain language, and the written plan is something you can read and agree to without a glossary.',
+      },
+      {
+        q: 'How long does a website take?',
+        a: 'A typical website is live three to four weeks after the content for it is ready. Timing depends on the scope of the project and our availability when you get in touch, so the delivery date is confirmed in your written plan before any work starts.',
+      },
+      {
+        q: 'How long does a larger system take?',
+        a: 'It depends on the size of the system, so there is no honest single answer. Larger projects are delivered in stages, each with its own date in the written plan, so you are using the first parts while the later ones are being built.',
+      },
+      {
+        q: 'What do you need from us?',
+        a: 'The wording for your site, any photos and branding you already have, and someone who can make decisions and approve the work as it comes together. Projects wait on approvals far more often than they wait on code.',
+      },
+      {
+        q: 'Who writes the wording for our website?',
+        a: 'You do. Nobody knows your business, your customers and how you talk to them better than you, so the site reads best when the words are yours. If you are stuck, we can help you shape a draft, and nothing goes live until you have approved it.',
+      },
+      {
+        q: 'Can you design a logo?',
+        a: 'We can produce a simple logo if you don’t have one. If you already have a logo, or a designer you work with, the result will be better if you supply it, and we will say so if we think a designer is what you need.',
+      },
+      {
+        q: 'Should we buy something off the shelf instead?',
+        a: 'Often, yes, and we will tell you when that is the better answer. Custom software earns its cost when the way you work is particular to your business, or when the off-the-shelf option needs a workaround that takes hours every week.',
+      },
+      {
+        q: 'Can you take over a system someone else built?',
+        a: 'Yes. We start by looking at what it runs on, how it is hosted and what state it is in, then tell you what it would take to support it.',
+      },
+      {
+        q: 'Do you work with businesses outside New Zealand?',
+        a: 'Not at present. We work with New Zealand businesses, in New Zealand working hours.',
+      },
+      {
+        q: 'How quickly will we hear back?',
+        a: 'Usually within two working days of your enquiry.',
+      },
+    ],
+  },
+  {
+    id: 'money',
+    title: 'Money',
+    questions: [
+      {
+        q: 'What will it cost?',
+        a: 'Websites start from $500 and support starts from $95 a month. Web applications, custom software, AI and automation are priced per project, because the cost depends on the scale of the work. In every case you have a fixed price in writing before anything starts. Prices are in New Zealand dollars.',
+        link: { href: '/services#pricing', label: 'How pricing works' },
+      },
+      {
+        q: 'How does payment work?',
+        a: 'For a website, half at the start and half when it goes live. For a larger build, a deposit of around 30% to begin, then payments at milestones agreed in the plan, with the final payment at go-live. Support is billed monthly.',
+      },
+      {
+        q: 'What if the scope changes partway through?',
+        a: 'That is normal. You hear what a change will cost, and what it does to the dates, before we do the work. Nothing is added to an invoice that you have not already agreed to.',
+      },
+      {
+        q: 'Is there a contract?',
+        a: 'Yes. A short written agreement covers the terms we work under, and the plan for your project sets out its scope, price and dates. Both are agreed before work starts.',
+      },
+      {
+        q: 'What does the support plan include?',
+        a: 'Hosting, security updates, backups and monitoring. On the website plan, up to an hour of small changes each month is included: text edits, new photos, a price change. Anything larger is quoted before it starts.',
+      },
+    ],
+  },
+  {
+    id: 'after-go-live',
+    title: 'After go-live',
+    questions: [
+      {
+        q: 'What if something doesn’t work after launch?',
+        a: 'For 30 days after go-live we fix, at no charge, anything that doesn’t work the way the plan says it should. After that, fixes are covered by a support plan or quoted individually. New features are always quoted separately.',
+      },
+      {
+        q: 'Do we own what you build?',
+        a: 'Yes. Once the project is paid for, the code is yours. Your data and content are yours from the start, and your domain name is registered in your name. When we host a system for you, it runs on our hosting, which is part of what the support plan covers.',
+      },
+      {
+        q: 'What if we want to stop working with you?',
+        a: 'You take everything with you. Support runs month to month and either of us can end it with a month’s notice. Within that month we hand over the code and a full copy of your data, and help move the system to hosting of your choice. What we build uses mainstream tools and comes with documentation, so another developer can pick it up.',
+      },
+      {
+        q: 'What do you build with?',
+        a: 'Mainstream, well-supported technology with a long life ahead of it. You don’t need to know the details, but they are listed for anyone who wants them.',
+        link: { href: '/about#stack', label: 'What we build with' },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  path="/faq"
+  title="Questions"
+  description="Timelines, pricing, payment, contracts, ownership and support: the questions people ask before starting a project with Deploy the Camel, answered in plain language."
+>
+  <section class="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-6 sm:pt-24 lg:px-8">
+    <p class="eyebrow"><span class="eyebrow-mark"></span>Questions</p>
+    <h1 class="mt-5 text-title-md font-bold tracking-tight text-gray-900 sm:text-title-lg">
+      The things people ask before getting in touch.
+    </h1>
+    <p class="mt-6 max-w-3xl text-lg leading-8 text-gray-600">
+      Written down, so you don’t have to spend a phone call finding out. If yours isn’t
+      here, <a href="/contact" class="link">ask us</a>.
+    </p>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    {
+      GROUPS.map((group) => (
+        <section id={group.id} aria-labelledby={`${group.id}-heading`} class="scroll-mt-24 border-t border-gray-300 py-14 sm:py-16">
+          <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+            <h2 id={`${group.id}-heading`} class="text-title-sm font-bold tracking-tight text-gray-900">
+              {group.title}
+            </h2>
+            <dl class="divide-y divide-gray-200 border-y border-gray-200">
+              {group.questions.map((item) => (
+                <div class="py-6">
+                  <dt class="text-base font-bold tracking-tight text-gray-900">{item.q}</dt>
+                  <dd class="mt-2 text-base leading-7 text-gray-600">
+                    {item.a}
+                    {item.link && (
+                      <>
+                        {' '}
+                        <a href={item.link.href} class="link">{item.link.label}</a>.
+                      </>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <CTABand heading="Still have a question?" body="Send it through. You’ll get a straight answer, usually within two working days, and no sales pitch." />
+</BaseLayout>

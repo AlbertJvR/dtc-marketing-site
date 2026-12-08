@@ -1,0 +1,154 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceCard from '@components/ServiceCard.astro';
+import ImageSlot from '@components/ImageSlot.astro';
+import CTABand from '@components/CTABand.astro';
+import { CTA, PROCESS, SERVICES } from '@config/site';
+
+/** The home page shows the four steps every project has; /process adds the optional fifth. */
+const STEPS = PROCESS.slice(0, 4);
+
+const EXPECT = [
+  {
+    title: 'A price agreed before work starts',
+    body: 'Scope, price and dates in writing. If something changes along the way, you hear what it costs before we do it, not on the invoice.',
+  },
+  {
+    title: 'Proven technology, not the latest thing',
+    body: 'Mainstream, well-supported tools with long lives ahead of them, so what we build is still maintainable in ten years and nothing ever needs a panic rewrite.',
+  },
+  {
+    title: 'Yours to keep',
+    body: 'The code, your data and your domain name belong to you. If we host it and you later want to move, we hand everything over and help you make the move.',
+  },
+  {
+    title: 'Built and supported in New Zealand',
+    body: 'Same time zone, same working hours, same understanding of how business is done here.',
+  },
+] as const;
+---
+
+<BaseLayout path="/">
+  <!-- Hero -->
+  <section class="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pb-24 sm:pt-24 lg:px-8">
+    <p class="eyebrow"><span class="eyebrow-mark"></span>Software development · New Zealand</p>
+    <h1 class="mt-5 text-title-md font-bold tracking-tight text-gray-900 sm:text-title-lg lg:text-title-xl">
+      Run your business with less effort. Grow it with confidence.
+    </h1>
+    <p class="mt-6 text-lg leading-8 text-gray-600">
+      Deploy the Camel builds the websites, custom software and automation New Zealand
+      businesses run on. Tools that take the friction out of every day, so you can
+      do more with the team you have and take on more as you grow.
+    </p>
+    <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+      <a href={CTA.href} class="btn btn-primary btn-lg w-full sm:w-auto">{CTA.label}</a>
+      <a href="/work" class="btn btn-outline btn-lg w-full sm:w-auto">See our work</a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section aria-labelledby="services-heading" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-mark"></span>What we do</p>
+        <h2 id="services-heading" class="mt-4 text-title-sm font-bold tracking-tight text-gray-900 sm:text-title-md">
+          Four ways to work with us
+        </h2>
+      </div>
+      <a href="/services" class="link text-theme-sm">All services in detail</a>
+    </div>
+    <div class="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2">
+      {
+        SERVICES.map((s, i) => (
+          <ServiceCard index={i} title={s.title} summary={s.summary} price={s.price} href={`/services#${s.id}`} />
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section aria-labelledby="process-heading" class="border-y border-gray-200 bg-gray-50">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <p class="eyebrow"><span class="eyebrow-mark"></span>How it works</p>
+      <h2 id="process-heading" class="mt-4 max-w-2xl text-title-sm font-bold tracking-tight text-gray-900 sm:text-title-md">
+        Four steps, no surprises
+      </h2>
+      <p class="mt-4 max-w-2xl text-base leading-7 text-gray-600">
+        Paying for software is hard when you can’t inspect the work yourself. So here is
+        exactly what happens, in order.
+      </p>
+      <ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          STEPS.map((step, i) => (
+            <li class="relative">
+              <span class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-300 bg-white text-theme-sm font-bold tabular-nums text-gray-900">
+                {i + 1}
+              </span>
+              <h3 class="mt-4 text-theme-xl font-bold tracking-tight text-gray-900">{step.title}</h3>
+              <p class="mt-2 text-base leading-7 text-gray-600">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-10">
+        <a href="/process" class="link text-theme-sm">What you get at the end of each step</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- What to expect -->
+  <section aria-labelledby="expect-heading" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-mark"></span>What to expect</p>
+        <h2 id="expect-heading" class="mt-4 text-title-sm font-bold tracking-tight text-gray-900 sm:text-title-md">
+          What you can count on
+        </h2>
+        <p class="mt-4 text-base leading-7 text-gray-600">
+          No jargon, no surprises on the invoice, and nobody disappearing once it’s live.
+        </p>
+      </div>
+      <dl class="divide-y divide-gray-200 border-y border-gray-200">
+        {
+          EXPECT.map((item) => (
+            <div class="grid gap-2 py-6 sm:grid-cols-[1fr_1.4fr] sm:gap-8">
+              <dt class="text-base font-bold tracking-tight text-gray-900">{item.title}</dt>
+              <dd class="text-base leading-7 text-gray-600">{item.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Featured work -->
+  <section aria-labelledby="work-heading" class="border-y border-gray-200 bg-gray-50">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark"></span>Recent work</p>
+          <h2 id="work-heading" class="mt-4 text-title-sm font-bold tracking-tight text-gray-900 sm:text-title-md">
+            Hutvista
+          </h2>
+          <p class="mt-4 text-base leading-7 text-gray-600">
+            Camps and retreat venues that ran on email, spreadsheets and a whiteboard can now
+            answer an enquiry the same day, price a booking in minutes and invoice without
+            re-typing a thing. Hutvista is the booking, catering and billing system we built
+            for them from scratch, and it runs in production today.
+          </p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href="/work#hutvista" class="btn btn-primary btn-md w-full sm:w-auto">Read the case study</a>
+            <a href="https://hutvista.com" rel="noopener" class="btn btn-outline btn-md w-full sm:w-auto">Visit hutvista.com</a>
+          </div>
+        </div>
+        <ImageSlot
+          src="/images/work/hutvista.png"
+          alt="The Hutvista bookings calendar showing a month of confirmed and tentative group bookings"
+          class="shadow-theme-lg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

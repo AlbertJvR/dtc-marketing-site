@@ -1,0 +1,16 @@
+---
+/**
+ * The founder block. Rendered once, on /about; the rest of the site speaks as the
+ * studio. Name, role and email only: no photo (see CLAUDE.md). Details come from
+ * FOUNDER in src/config/site.ts.
+ */
+import { FOUNDER } from '@config/site';
+---
+
+<div>
+  <p class="text-base font-semibold text-gray-900">{FOUNDER.name}</p>
+  <p class="text-theme-sm text-gray-500">{FOUNDER.role}</p>
+  <p class="mt-2">
+    <a href={`mailto:${FOUNDER.email}`} class="link text-theme-sm">{FOUNDER.email}</a>
+  </p>
+</div>

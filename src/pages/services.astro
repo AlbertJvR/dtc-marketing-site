@@ -1,0 +1,194 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import CTABand from '@components/CTABand.astro';
+import { SERVICES } from '@config/site';
+
+/**
+ * Detail per service tier. Every claim here must be backed by something the studio
+ * has actually shipped (see CLAUDE.md → "Truth in copy"). `id` matches SERVICES so the
+ * home cards, footer and contact form all point at the same anchors.
+ */
+const DETAIL: Record<(typeof SERVICES)[number]['id'], { problem: string; goodFor: string; get: string[]; example: string }> = {
+  websites: {
+    problem:
+      'A website has one job: turn someone who is looking for what you do into an enquiry. It fails quietly when the site is slow on a phone, hard to find in a search, or vague about what to do next. Nobody tells you. They just call someone else.',
+    goodFor:
+      'A business that needs a site that loads fast, reads well on a phone, and turns visitors into enquiries. Marketing sites, product landing pages, a brochure site for a venue or a trade.',
+    get: [
+      'A static site: no server to patch, no plugin to update, nothing to be hacked through.',
+      'Mobile-first layout, with real attention to type, spacing and contrast.',
+      'A contact form that emails you, protected against spam, with no third-party form service.',
+      'Search engine basics done properly: titles, descriptions, sitemap, structured data, social previews.',
+      'Hosted on a global network close to your visitors, with SSL and your own domain included.',
+      'Optional: an editing login, so you can change text and photos yourself without waiting on us.',
+    ],
+    example: 'Say you run a trades business. Your site loads instantly on a phone, shows up for the searches that matter in your area, a change to your services or prices is one email away, and every enquiry lands in your inbox with the spam already filtered out.',
+  },
+  'web-applications': {
+    problem:
+      'It usually starts with a spreadsheet that worked well for one person. Then the business grew. Now three people edit it, the whiteboard disagrees with it, and one staff member is the only person who knows how pricing really works. Off-the-shelf software gets most of the way there, then asks you to bend the business around its gaps.',
+    goodFor:
+      'A business whose work doesn’t fit off-the-shelf software, or a team that needs one place to work from: a customer portal, an admin back-office, bookings with their own rules, billing that follows how you actually charge, the reports the accountant keeps asking for.',
+    get: [
+      'A system shaped around your process, not a process reshaped around the system.',
+      'Sign-in with roles and two-factor authentication, so the right people see the right things.',
+      'Bookings, quoting, invoicing, receipts and reporting, with PDF and CSV output where you need it.',
+      'A responsive interface that works on the laptop in the office and the phone on site.',
+      'Import of your existing records from spreadsheets or a previous system at go-live.',
+      'Automated tests on the parts that matter, and documentation another developer could pick up.',
+    ],
+    example: 'Say you run a venue. Enquiries arrive in one pipeline instead of three inboxes, a booking is priced from your own rates in a click, the kitchen sees the week’s headcounts and dietary needs, and the invoice is raised from what actually happened. That is Hutvista, and it is live today.',
+  },
+  'ai-automation': {
+    problem:
+      'Every business has work nobody would miss: typing the same details into a second system, chasing confirmations, building the same document for the hundredth time. It is rarely anyone’s whole job, so it never gets fixed, and it takes hours out of every week.',
+    goodFor:
+      'A business where people spend hours moving information between systems by hand: re-keying orders, chasing confirmations, copying from email into spreadsheets, writing the same documents over and over.',
+    get: [
+      'Integrations between the systems you already use, so information is entered once and flows where it needs to go.',
+      'Scheduled jobs and automated workflows: reminders, confirmations, invoices and reports that go out on time without anyone remembering.',
+      'Document automation: data pulled out of PDFs, spreadsheets and Word files, and branded documents generated from your data.',
+      'AI where it earns its place: assistants that answer from your own documents, drafting and summarising, sorting and routing enquiries. A person stays in the loop for anything that matters.',
+      'An honest assessment first. If a plain automation does the job, you won’t be sold an AI one.',
+    ],
+    example: 'Say your team re-keys supplier invoices from PDF into the accounting system every week. The PDFs are read automatically, matched against the order, and queued for a person to approve. The exceptions become the only thing anyone has to look at.',
+  },
+  support: {
+    problem:
+      'Software that is left alone doesn’t stay the same. Updates fall behind, backups go unchecked, and small faults sit unnoticed until a customer points one out. Support means someone is watching, so you don’t have to.',
+    goodFor:
+      'Anyone who wants the thing they paid for to keep working. Also businesses with an existing system whose original developer has moved on.',
+    get: [
+      'Hosting, SSL, backups and monitoring for what we built, on a simple monthly arrangement.',
+      'Security and dependency updates applied as they come out, not when something breaks.',
+      'Small changes included every month (up to an hour on the website plan); larger pieces of work quoted before they start.',
+      'A direct line to the people who built it. No ticket queue, and no explaining the system from scratch.',
+    ],
+    example: 'Say a routine update breaks something on a Friday. We notice, fix it, and tell you what changed, and you never had to go looking for a developer who knows the system.',
+  },
+};
+
+/** The page's numbered sections, in order: the four tiers, then pricing as 05. */
+const PRICING = { id: 'pricing', title: 'How pricing works' } as const;
+const SECTIONS = [...SERVICES.map((s) => ({ id: s.id, title: s.title })), PRICING];
+const pricingNumber = String(SECTIONS.length).padStart(2, '0');
+---
+
+<BaseLayout
+  path="/services"
+  title="Services"
+  description="Website design and build, web applications and custom software, AI, automation and integration, and ongoing support and hosting. What each one is good for, what you get, and how pricing works."
+>
+  <section class="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-6 sm:pt-24 lg:px-8">
+    <p class="eyebrow"><span class="eyebrow-mark"></span>Services</p>
+    <h1 class="mt-5 text-title-md font-bold tracking-tight text-gray-900 sm:text-title-lg">
+      From a simple website to the system your business runs on.
+    </h1>
+    <p class="mt-6 text-lg leading-8 text-gray-600">
+      Four kinds of work, one way of working. Every project starts with a conversation and a
+      written plan, and nothing is built until you’ve agreed the scope and the price.
+      {' '}<a href="/process" class="link">How a project runs</a>.
+    </p>
+    <nav aria-label="On this page" class="mt-12">
+      <ul class="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          SECTIONS.map((item, i) => (
+            <li>
+              <a href={`#${item.id}`} class="group block h-full border-t border-gray-300 pt-3 transition hover:border-gray-900">
+                <span class="block text-theme-sm font-medium tabular-nums text-brand-600 group-hover:font-bold group-focus-visible:font-bold">{String(i + 1).padStart(2, '0')}</span>
+                <span class="mt-1 block text-theme-sm font-medium leading-6 text-gray-900 group-hover:font-bold group-focus-visible:font-bold">{item.title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    {
+      SERVICES.map((s, i) => {
+        const d = DETAIL[s.id];
+        return (
+          <section id={s.id} aria-labelledby={`${s.id}-heading`} class="scroll-mt-24 border-t border-gray-300 py-14 sm:py-16">
+            <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+              <div>
+                <span class="text-theme-sm font-semibold tabular-nums text-brand-600">{String(i + 1).padStart(2, '0')}</span>
+                <h2 id={`${s.id}-heading`} class="mt-3 text-title-sm font-bold tracking-tight text-gray-900 sm:text-title-md">
+                  {s.title}
+                </h2>
+                <p class="mt-4 text-base leading-7 text-gray-600">{s.summary}</p>
+                <p class="mt-5 text-base font-bold tracking-tight text-gray-900">{s.price}</p>
+                <a href="#pricing" class="link mt-1 inline-block text-theme-sm">How pricing works</a>
+              </div>
+              <div class="space-y-8">
+                <p class="text-lg leading-8 text-gray-800">{d.problem}</p>
+                <div>
+                  <h3 class="text-theme-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Good for</h3>
+                  <p class="mt-3 text-base leading-7 text-gray-700">{d.goodFor}</p>
+                </div>
+                <div>
+                  <h3 class="text-theme-xs font-semibold uppercase tracking-[0.14em] text-gray-500">What you get</h3>
+                  <ul class="mt-3 space-y-2.5">
+                    {d.get.map((line) => (
+                      <li class="flex gap-3 text-base leading-7 text-gray-700">
+                        <span class="mt-3 h-px w-4 shrink-0 bg-brand-500" aria-hidden="true" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="text-theme-xs font-semibold uppercase tracking-[0.14em] text-gray-500">For example</h3>
+                  <p class="mt-3 text-base leading-7 text-gray-700">{d.example}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })
+    }
+
+    <section id="pricing" aria-labelledby="pricing-heading" class="scroll-mt-24 border-t border-gray-300 py-14 sm:py-16">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div>
+          <span class="text-theme-sm font-semibold tabular-nums text-brand-600">{pricingNumber}</span>
+          <h2 id="pricing-heading" class="mt-3 text-title-sm font-bold tracking-tight text-gray-900 sm:text-title-md">
+            {PRICING.title}
+          </h2>
+        </div>
+        <div class="space-y-5 text-base leading-7 text-gray-700">
+          <p>
+            <strong class="font-bold text-gray-900">Websites start from $500.</strong> The
+            final figure depends on the number of pages and what the site needs to do, and
+            you’ll have it in writing before any work starts.
+          </p>
+          <p>
+            <strong class="font-bold text-gray-900">Web applications, custom software, AI,
+            automation and integration are priced per project.</strong> The cost depends on
+            the scale and complexity of what is being built, so a published figure would be
+            wrong for most of the people reading it. After a first conversation you receive
+            a written plan with a fixed price for the agreed scope. Where the scope
+            genuinely can’t be fixed up front, we agree a budget and a cadence, and you see
+            what has been spent at every step.
+          </p>
+          <p>
+            <strong class="font-bold text-gray-900">Support and hosting starts from $95 a
+            month for a website</strong>, including up to an hour of small changes each
+            month. Support for an application is a flat monthly
+            amount sized to the system and agreed up front. There are no lock-in contracts:
+            the code, your data and your domain name belong to you, and if you ever want to
+            move, we hand everything over and help you make the move.
+          </p>
+          <p>
+            If you want a number before a conversation, <a href="/contact" class="link">send a few lines about the project</a>{' '}
+            and you’ll get an honest range back. Payment terms and what happens after go-live
+            are covered in the <a href="/faq" class="link">questions page</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <CTABand />
+</BaseLayout>

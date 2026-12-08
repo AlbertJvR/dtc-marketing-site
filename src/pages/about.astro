@@ -1,0 +1,129 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import FounderCard from '@components/FounderCard.astro';
+import CTABand from '@components/CTABand.astro';
+
+/** What we work with. Verified against our own repositories; keep it honest. */
+const STACK = [
+  ['C# and .NET', 'Back ends and APIs. Long-term support releases and a serious type system; most of what we run in production is built on it.'],
+  ['MongoDB and PostgreSQL', 'Document or relational, chosen to fit the data. Hutvista runs on MongoDB; our identity server runs on PostgreSQL.'],
+  ['React and TypeScript', 'Our default for application front ends: the portals and back-offices people log in to every day.'],
+  ['Angular, Vue and Next.js', 'When a project or an existing codebase calls for them, we work in these too.'],
+  ['Node.js and Python', 'Services, scripts, integrations and automation where they are the better fit.'],
+  ['Astro and Tailwind CSS', 'Websites. Static output, fast on a phone, nothing to patch.'],
+  ['Cloudflare and AWS', 'Hosting, DNS, SSL, file storage and edge functions.'],
+  ['OAuth 2.0 / OpenID Connect', 'Sign-in, roles and two-factor authentication through our own identity server, shared across the products we run.'],
+  ['Postmark', 'Transactional email that reaches the inbox.'],
+  ['Docker', 'Every application ships as a container, so it runs the same on a laptop and in the cloud.'],
+] as const;
+
+/** What a client can hold us to. Each one is a consequence for the client, not a principle. */
+const COMMITMENTS = [
+  {
+    title: 'We’ll tell you if you don’t need us',
+    body: 'If a product you can buy today already does the job, that is what we’ll recommend. Custom software has to earn its cost, and sometimes it doesn’t.',
+  },
+  {
+    title: 'The price is agreed before work starts',
+    body: 'Fixed scope, fixed price, in writing. If something changes along the way, you hear what it costs before we do it, not on the invoice.',
+  },
+  {
+    title: 'You see it while it’s being built',
+    body: 'You get working software to try early and often, not a big reveal at the end. A misunderstanding then costs days, not months.',
+  },
+  {
+    title: 'The unglamorous work is included',
+    body: 'Automated tests, backups and security updates. You only notice them when they’re missing, usually at the worst possible time, so they are part of every build and not an optional extra.',
+  },
+  {
+    title: 'It’s yours',
+    body: 'The code, your data and your domain name belong to you, and the documentation is written so another developer could pick it up. If we host it for you and you later want to move, we hand everything over and help you make the move. We would rather earn the next job than lock you in.',
+  },
+] as const;
+---
+
+<BaseLayout
+  path="/about"
+  title="About"
+  description="Deploy the Camel is a New Zealand software studio. What you can expect when you work with us, who founded it, and what we build with."
+>
+  <section class="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-6 sm:pt-24 lg:px-8">
+    <p class="eyebrow"><span class="eyebrow-mark"></span>About</p>
+    <h1 class="mt-5 text-title-md font-bold tracking-tight text-gray-900 sm:text-title-lg">
+      A New Zealand studio that builds the whole thing.
+    </h1>
+    <p class="mt-6 text-lg leading-8 text-gray-600">
+      Deploy the Camel designs, builds, hosts and supports software for New Zealand
+      businesses, from a first website to the system the whole operation runs on. We plan
+      it with you, build it, put it live and look after it, so what we learn about your
+      business at the start is never lost in a hand-off.
+    </p>
+  </section>
+
+  <section id="commitments" aria-labelledby="commitments-heading" class="scroll-mt-24 border-t border-gray-300 bg-gray-50">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div>
+          <h2 id="commitments-heading" class="text-title-sm font-bold tracking-tight text-gray-900">What you can hold us to</h2>
+          <p class="mt-4 text-base leading-7 text-gray-600">
+            Five commitments that apply to every project, whatever its size.
+            {' '}<a href="/process" class="link">How a project runs, step by step</a>.
+          </p>
+        </div>
+        <dl class="divide-y divide-gray-200 border-y border-gray-200">
+          {
+            COMMITMENTS.map((item) => (
+              <div class="py-6">
+                <dt class="text-base font-bold tracking-tight text-gray-900">{item.title}</dt>
+                <dd class="mt-2 text-base leading-7 text-gray-600">{item.body}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="founder" aria-labelledby="founder-heading" class="scroll-mt-24 border-t border-gray-300">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <h2 id="founder-heading" class="text-title-sm font-bold tracking-tight text-gray-900">The founder</h2>
+        <div>
+          <FounderCard />
+          <p class="mt-6 text-base leading-7 text-gray-700">
+            Deploy the Camel was founded by Albert Janse v Rensburg, a software engineer who
+            leads the design and build of our projects, including Hutvista, the camp
+            management product on the <a href="/work" class="link">work page</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" aria-labelledby="stack-heading" class="scroll-mt-24 border-t border-gray-300 bg-gray-50">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div>
+          <h2 id="stack-heading" class="text-title-sm font-bold tracking-tight text-gray-900">What we build with</h2>
+          <p class="mt-4 text-base leading-7 text-gray-600">
+            You don’t need to know any of this. If your IT person asks, this is the answer:
+            mainstream tools that have been in production for years and will be supported for
+            years more, which matters more than whatever is new this month.
+          </p>
+        </div>
+        <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {
+            STACK.map(([name, why]) => (
+              <div class="border-t border-gray-200 pt-4">
+                <dt class="text-base font-bold tracking-tight text-gray-900">{name}</dt>
+                <dd class="mt-1.5 text-theme-sm leading-6 text-gray-600">{why}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
