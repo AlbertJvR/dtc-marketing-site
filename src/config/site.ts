@@ -19,7 +19,9 @@ export const NAV_LINKS = [
 ] as const;
 
 /** Footer "Company" column: the primary nav plus pages that are not in the header. */
-export const FOOTER_LINKS = [...NAV_LINKS, { label: 'How a project runs', href: '/process' }] as const;
+export const FOOTER_LINKS = [...NAV_LINKS, { label: 'How a project runs', href: '/process' },
+  { label: 'Questions', href: '/faq' },
+] as const;
 
 /** The primary call to action, used in the header, hero and CTA band. */
 export const CTA = { label: 'Start a project', href: '/contact' } as const;

@@ -13,6 +13,7 @@ contact form, deployed to **Cloudflare Pages**. Design decisions live in `CLAUDE
 | `/work` | Case studies — currently `#hutvista` only |
 | `/about` | What you can hold us to (`#commitments`), the founder (`#founder`), what we build with (`#stack`) |
 | `/process` | How a project runs: five steps, each with what the client leaves with. Not in the header nav; linked from home, services, about, contact and the footer |
+| `/faq` | Questions: working together, money, after go-live. Holds the commercial terms (see `CLAUDE.md` decision 15). Not in the header nav |
 | `/contact` | Enquiries email + enquiry form → `POST /api/contact` (Pages Function → Postmark email) |
 | `404` | `noindex` |
 

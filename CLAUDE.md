@@ -39,7 +39,8 @@ This file is the design record. Add new decisions here; do not create separate p
    `ai-automation`, `support`, `pricing`), `/work` (anchor `hutvista`), `/about` (anchors
    `commitments`, `founder`, `stack`), `/process` ("How a project runs", added 2026-12-08;
    linked from the home page, services, about, contact and the footer, **not** in the header
-   nav), `/contact`, `404`. Nav: Services · Work · About · Contact; primary CTA everywhere is
+   nav), `/faq` ("Questions", added 2026-12-08; anchors `working-together`, `money`,
+   `after-go-live`; footer, contact and services links, not in the header nav), `/contact`, `404`. Nav: Services · Work · About · Contact; primary CTA everywhere is
    **"Start a project" → `/contact`**. No login link (this is a services company, not a product).
 5. **Service tiers** (reshaped 2026-10-26) — the four in `SERVICES` (`src/config/site.ts`):
    website design and build; web applications and custom software (absorbs the former
@@ -56,7 +57,7 @@ This file is the design record. Add new decisions here; do not create separate p
    `/services#pricing` explaining that cost depends on scale and complexity and is fixed in
    the written plan. Do not add a figure or a range to the two project-priced tiers. Still:
    fixed price for fixed scope; no lock-in, client owns code, data and accounts. No GST
-   wording yet (GST registration not confirmed by the user).
+   wording (see decision 15).
 7. **Truth in copy** — an internal rule for whoever writes the site, never stated on the
    page itself. Every claim on the site is backed by something actually shipped
    (Hutvista, the CamelArmor identity server, this site's own stack). No invented years of
@@ -97,8 +98,18 @@ This file is the design record. Add new decisions here; do not create separate p
     the end of each step (`PROCESS` in `src/config/site.ts`, each with a `leaveWith`).
     `/about#commitments` ("What you can hold us to") replaced the old "How we build"
     section. Each service tier on `/services` opens with a `problem` paragraph.
-    A `/faq` page is planned but waits on the user's answers (payment terms, warranty,
-    GST, overseas clients, copywriting).
+15. **Commercial terms** (confirmed by the user 2026-12-08; stated on `/faq`, keep the two
+    in step). Websites: 50% to start, 50% at go-live. Larger builds: about 30% deposit,
+    milestone payments, final payment at go-live. Bugs fixed free for 30 days after
+    go-live. Support is month to month with one month's notice either way; the $95 website
+    plan includes up to one hour of small changes a month. Typical website: three to four
+    weeks from content being ready, always with the caveat that timing depends on scope and
+    availability and is confirmed in the written plan. Every project has a short written
+    agreement plus the project plan. **New Zealand clients only.** We write website wording
+    from the client's facts; logos are better supplied by the client (we can do a simple
+    one). **Not GST-registered** as of 2026-12-08: prices are stated as-is with no GST
+    wording; when that changes, add "+ GST" to `price` in `SERVICES`, `/services#pricing`
+    and `/faq`.
 
 ## Working rules
 
