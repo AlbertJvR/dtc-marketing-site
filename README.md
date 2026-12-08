@@ -52,7 +52,7 @@ npx wrangler pages dev dist            # serves site + /api/contact
 ## Image slots
 
 Images are **placeholder slots** until the real file exists in `public/`; the `ImageSlot`
-and `FounderCard` components render a labelled panel otherwise. Drop the files in and rebuild:
+component renders a labelled panel otherwise. Drop the files in and rebuild:
 
 | File | Shows |
 |---|---|

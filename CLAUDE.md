@@ -71,7 +71,8 @@ This file is the design record. Add new decisions here; do not create separate p
    enquiries email only. Postmark sender/domain is set up by the user later.
 10. **Images** — `ImageSlot` renders a labelled placeholder until the real file exists in
     `public/`. Never mock up UI or use stock art. Expected files: `images/work/hutvista.png`
-    (bookings calendar, light theme, no customer data), No founder photo (removed 2026-12-09 at the user's request; do not add a headshot slot back).
+    (bookings calendar, light theme, no customer data). No founder photo (removed
+    2026-12-09 at the user's request; do not add a headshot slot back).
 11. **Tech names stay off the marketing copy** (2026-10-28). Home, services and the tier
     summaries talk about problems and outcomes only. Technology is named in exactly two
     places: `/about#stack` ("What we build with", framed as optional reading for the client's
