@@ -1,6 +1,6 @@
 # Deploy the Camel — marketing site
 
-The public site for **Deploy the Camel**, a one-person New Zealand software studio
+The public site for **Deploy the Camel**, a New Zealand software studio
 (website design and build → web applications and custom software → AI, automation and
 integration → support and hosting).
 Static Astro site + one Cloudflare Pages Function for the contact form, deployed to
@@ -36,8 +36,10 @@ This file is the design record. Add new decisions here; do not create separate p
      tiers, generous whitespace, no gradients/blobs/glassmorphism/emoji icons, `rounded-xl`
      at most, borders over shadows.
 4. **Site map** — `/` home, `/services` (anchors `websites`, `web-applications`,
-   `ai-automation`, `support`, `pricing`), `/work` (anchor `hutvista`), `/about`, `/contact`,
-   `404`. Nav: Services · Work · About · Contact; primary CTA everywhere is
+   `ai-automation`, `support`, `pricing`), `/work` (anchor `hutvista`), `/about` (anchors
+   `commitments`, `founder`, `stack`), `/process` ("How a project runs", added 2026-12-08;
+   linked from the home page, services, about, contact and the footer, **not** in the header
+   nav), `/contact`, `404`. Nav: Services · Work · About · Contact; primary CTA everywhere is
    **"Start a project" → `/contact`**. No login link (this is a services company, not a product).
 5. **Service tiers** (reshaped 2026-10-26) — the four in `SERVICES` (`src/config/site.ts`):
    website design and build; web applications and custom software (absorbs the former
@@ -46,10 +48,17 @@ This file is the design record. Add new decisions here; do not create separate p
    it. The AI tier is described as an *offer* (use cases we would build), with the shipped
    automation/integration work (scheduled jobs, email, imports/exports, document generation)
    as its evidence; no shipped AI example is claimed.
-6. **Pricing** — no figures anywhere. `/services#pricing` explains: quoted in writing as part
-   of the plan; fixed price for fixed scope; flat monthly support; no lock-in, client owns
-   code, data and accounts. No GST wording.
-7. **Truth in copy** — every claim on the site is backed by something actually shipped
+6. **Pricing** (revised 2026-12-08, replacing "no figures anywhere") — two tiers carry a
+   starting price and two deliberately do not. `price` on each entry in `SERVICES` is the
+   single source: websites **"From $500"**; support and hosting **"From $95 a month"**
+   (websites; application support is sized to the system); web applications / custom
+   software and AI / automation / integration are **"Priced per project"**, with
+   `/services#pricing` explaining that cost depends on scale and complexity and is fixed in
+   the written plan. Do not add a figure or a range to the two project-priced tiers. Still:
+   fixed price for fixed scope; no lock-in, client owns code, data and accounts. No GST
+   wording yet (GST registration not confirmed by the user).
+7. **Truth in copy** — an internal rule for whoever writes the site, never stated on the
+   page itself. Every claim on the site is backed by something actually shipped
    (Hutvista, the CamelArmor identity server, this site's own stack). No invented years of
    experience, team size, client logos, testimonials or SLAs. The one soft promise is the
    contact page's "usually within two working days" reply time, which the founder can edit.
@@ -57,9 +66,8 @@ This file is the design record. Add new decisions here; do not create separate p
    product is written **"Hutvista"** (lowercase v) everywhere. Other projects are added only
    when the user says so.
 9. **Contact** — enquiries go to **enquiries@deploythecamel.com** (`DTC_CONTACT_EMAIL`
-   default and `CONTACT_TO_EMAIL`). Founder block (`FOUNDER` in `src/config/site.ts`) is the
-   same approach as Hutvista: name, role, email only, **no phone**, headshot slot at
-   `public/images/founder.png`. Postmark sender/domain is set up by the user later.
+   default and `CONTACT_TO_EMAIL`). No phone. The footer, CTA band and `/contact` show the
+   enquiries email only. Postmark sender/domain is set up by the user later.
 10. **Images** — `ImageSlot` renders a labelled placeholder until the real file exists in
     `public/`. Never mock up UI or use stock art. Expected files: `images/work/hutvista.png`
     (bookings calendar, light theme, no customer data), `images/founder.png` (square headshot).
@@ -75,6 +83,22 @@ This file is the design record. Add new decisions here; do not create separate p
     `scroll-mt-24` anchors, keyboard-visible focus rings, trailing-slash canonicals, JSON-LD
     (`Organization` + `ProfessionalService`, `WebSite`) on the home page only, `noindex` 404,
     CSP in `public/_headers` allowing only self + Turnstile.
+
+13. **Voice: the studio, not the founder** (2026-12-08). The site speaks as "we", with the
+    work and the client's outcome as the subject. The founder is named in exactly one
+    place: the founder section on `/about` (`FounderCard`, headshot slot at
+    `public/images/founder.png`, two plain sentences) plus the home page's JSON-LD. No
+    "one person", "the developer", "the founder" or the founder's name anywhere else, and
+    no founder card on the home page, `/contact` or the footer. "We" must never imply a
+    head count or a team that doesn't exist. Reason: the user builds everything today but
+    that will not stay true, and the copy should be about the work.
+14. **Copy is written from the client's side** (2026-12-08). Lead with the client's problem
+    or worry, state consequences and not principles, and say what the client is holding at
+    the end of each step (`PROCESS` in `src/config/site.ts`, each with a `leaveWith`).
+    `/about#commitments` ("What you can hold us to") replaced the old "How we build"
+    section. Each service tier on `/services` opens with a `problem` paragraph.
+    A `/faq` page is planned but waits on the user's answers (payment terms, warranty,
+    GST, overseas clients, copywriting).
 
 ## Working rules
 

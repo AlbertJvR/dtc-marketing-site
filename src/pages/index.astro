@@ -2,44 +2,27 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ServiceCard from '@components/ServiceCard.astro';
 import ImageSlot from '@components/ImageSlot.astro';
-import FounderCard from '@components/FounderCard.astro';
 import CTABand from '@components/CTABand.astro';
-import { CTA, SERVICES } from '@config/site';
+import { CTA, PROCESS, SERVICES } from '@config/site';
 
-const PROCESS = [
-  {
-    title: 'Talk',
-    body: 'A call or a coffee. You explain the problem in your words; we ask the questions that decide whether software is the right fix, and what kind.',
-  },
-  {
-    title: 'Plan',
-    body: 'You get a short written plan: what is in, what is out, how it will be built, and a price. Nothing starts until you’ve read it and agreed.',
-  },
-  {
-    title: 'Build',
-    body: 'Work lands in small, visible steps. You see it running early and often, so course corrections happen while they’re still cheap.',
-  },
-  {
-    title: 'Launch and support',
-    body: 'We put it live, hand over the keys and the documentation, and stay on to host, maintain and improve it if you want us to.',
-  },
-] as const;
+/** The home page shows the four steps every project has; /process adds the optional fifth. */
+const STEPS = PROCESS.slice(0, 4);
 
 const EXPECT = [
   {
-    title: 'One person, start to finish',
-    body: 'You explain your business once. The developer you talk to in the first call writes the code, deploys it and answers the phone afterwards.',
-  },
-  {
-    title: 'A written plan before any code',
-    body: 'Scope, approach and price on paper before anything starts, so there are no surprises on the invoice. If the plan changes, the paper changes first.',
+    title: 'A price agreed before work starts',
+    body: 'Scope, price and dates in writing. If something changes along the way, you hear what it costs before we do it, not on the invoice.',
   },
   {
     title: 'Proven technology, not the latest thing',
-    body: 'Mainstream, well-supported tools with long lives ahead of them, so what we build is still maintainable in ten years, another developer could take it over, and nothing ever needs a panic rewrite.',
+    body: 'Mainstream, well-supported tools with long lives ahead of them, so what we build is still maintainable in ten years and nothing ever needs a panic rewrite.',
   },
   {
-    title: 'Built in New Zealand, supported in New Zealand',
+    title: 'Yours to keep',
+    body: 'The code, the data and the accounts are in your name, documented so another developer could take over. No lock-in.',
+  },
+  {
+    title: 'Built and supported in New Zealand',
     body: 'Same time zone, same working hours, same understanding of how business is done here.',
   },
 ] as const;
@@ -77,7 +60,7 @@ const EXPECT = [
     <div class="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2">
       {
         SERVICES.map((s, i) => (
-          <ServiceCard index={i} title={s.title} summary={s.summary} href={`/services#${s.id}`} />
+          <ServiceCard index={i} title={s.title} summary={s.summary} price={s.price} href={`/services#${s.id}`} />
         ))
       }
     </div>
@@ -86,13 +69,17 @@ const EXPECT = [
   <!-- How we work -->
   <section aria-labelledby="process-heading" class="border-y border-gray-200 bg-gray-50">
     <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <p class="eyebrow"><span class="eyebrow-mark"></span>How we work</p>
+      <p class="eyebrow"><span class="eyebrow-mark"></span>How it works</p>
       <h2 id="process-heading" class="mt-4 max-w-2xl text-title-sm font-bold tracking-tight text-gray-900 sm:text-title-md">
         Four steps, no surprises
       </h2>
+      <p class="mt-4 max-w-2xl text-base leading-7 text-gray-600">
+        Paying for software is hard when you can’t inspect the work yourself. So here is
+        exactly what happens, in order.
+      </p>
       <ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {
-          PROCESS.map((step, i) => (
+          STEPS.map((step, i) => (
             <li class="relative">
               <span class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-300 bg-white text-theme-sm font-bold tabular-nums text-gray-900">
                 {i + 1}
@@ -103,6 +90,9 @@ const EXPECT = [
           ))
         }
       </ol>
+      <p class="mt-10">
+        <a href="/process" class="link text-theme-sm">What you get at the end of each step</a>
+      </p>
     </div>
   </section>
 
@@ -112,11 +102,10 @@ const EXPECT = [
       <div>
         <p class="eyebrow"><span class="eyebrow-mark"></span>What to expect</p>
         <h2 id="expect-heading" class="mt-4 text-title-sm font-bold tracking-tight text-gray-900 sm:text-title-md">
-          The way a small studio should work
+          What you can count on
         </h2>
         <p class="mt-4 text-base leading-7 text-gray-600">
-          No account managers, no hand-offs, no surprises on the invoice. Just the work,
-          done well, by someone who will still be around next year.
+          No jargon, no surprises on the invoice, and nobody disappearing once it’s live.
         </p>
       </div>
       <dl class="divide-y divide-gray-200 border-y border-gray-200">
@@ -157,26 +146,6 @@ const EXPECT = [
           alt="The Hutvista bookings calendar showing a month of confirmed and tentative group bookings"
           class="shadow-theme-lg"
         />
-      </div>
-    </div>
-  </section>
-
-  <!-- Founder -->
-  <section aria-labelledby="founder-heading" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-    <div class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-      <div>
-        <p class="eyebrow"><span class="eyebrow-mark"></span>Who you’ll work with</p>
-        <h2 id="founder-heading" class="mt-4 text-title-sm font-bold tracking-tight text-gray-900 sm:text-title-md">
-          A developer, not a sales team
-        </h2>
-      </div>
-      <div>
-        <FounderCard variant="full" />
-        <p class="mt-6 text-base leading-7 text-gray-600">
-          Albert founded Deploy the Camel to build software the way he would want it built for
-          his own business: planned on paper, built on proven tools, and supported by the
-          person who wrote it. <a href="/about" class="link">More about the studio</a>.
-        </p>
       </div>
     </div>
   </section>

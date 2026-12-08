@@ -8,8 +8,10 @@ import { SERVICES } from '@config/site';
  * has actually shipped (see CLAUDE.md → "Truth in copy"). `id` matches SERVICES so the
  * home cards, footer and contact form all point at the same anchors.
  */
-const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: string[]; example: string }> = {
+const DETAIL: Record<(typeof SERVICES)[number]['id'], { problem: string; goodFor: string; get: string[]; example: string }> = {
   websites: {
+    problem:
+      'A website has one job: turn someone who is looking for what you do into an enquiry. It fails quietly when the site is slow on a phone, hard to find in a search, or vague about what to do next. Nobody tells you. They just call someone else.',
     goodFor:
       'A business that needs a site that loads fast, reads well on a phone, and turns visitors into enquiries. Marketing sites, product landing pages, a brochure site for a venue or a trade.',
     get: [
@@ -22,6 +24,8 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
     example: 'Say you run a trades business. Your site loads instantly on a phone, shows up for the searches that matter in your area, you can change the service pages yourself, and every enquiry lands in your inbox with the spam already filtered out.',
   },
   'web-applications': {
+    problem:
+      'It usually starts with a spreadsheet that worked well for one person. Then the business grew. Now three people edit it, the whiteboard disagrees with it, and one staff member is the only person who knows how pricing really works. Off-the-shelf software gets most of the way there, then asks you to bend the business around its gaps.',
     goodFor:
       'A business whose work doesn’t fit off-the-shelf software, or a team that needs one place to work from: a customer portal, an admin back-office, bookings with their own rules, billing that follows how you actually charge, the reports the accountant keeps asking for.',
     get: [
@@ -35,6 +39,8 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
     example: 'Say you run a venue. Enquiries arrive in one pipeline instead of three inboxes, a booking is priced from your own rates in a click, the kitchen sees the week’s headcounts and dietary needs, and the invoice is raised from what actually happened. That is Hutvista, and it is live today.',
   },
   'ai-automation': {
+    problem:
+      'Every business has work nobody would miss: typing the same details into a second system, chasing confirmations, building the same document for the hundredth time. It is rarely anyone’s whole job, so it never gets fixed, and it takes hours out of every week.',
     goodFor:
       'A business where people spend hours moving information between systems by hand: re-keying orders, chasing confirmations, copying from email into spreadsheets, writing the same documents over and over.',
     get: [
@@ -47,13 +53,15 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
     example: 'Say your team re-keys supplier invoices from PDF into the accounting system every week. The PDFs are read automatically, matched against the order, and queued for a person to approve. The exceptions become the only thing anyone has to look at.',
   },
   support: {
+    problem:
+      'Software that is left alone doesn’t stay the same. Updates fall behind, backups go unchecked, and small faults sit unnoticed until a customer points one out. Support means someone is watching, so you don’t have to.',
     goodFor:
       'Anyone who wants the thing they paid for to keep working. Also businesses with an existing system whose original developer has moved on.',
     get: [
       'Hosting, SSL, backups and monitoring for what we built, on a simple monthly arrangement.',
       'Security and dependency updates applied as they come out, not when something breaks.',
       'Small changes and fixes handled as part of the arrangement; larger pieces of work quoted separately.',
-      'A named person to email, who already knows the system.',
+      'A direct line to the people who built it. No ticket queue, and no explaining the system from scratch.',
     ],
     example: 'Say a routine update breaks something on a Friday. We notice, fix it, and tell you what changed, and you never had to go looking for a developer who knows the system.',
   },
@@ -63,7 +71,7 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
 <BaseLayout
   path="/services"
   title="Services"
-  description="Website design and build, web applications and custom software, AI, automation and integration, and ongoing support and hosting. What each one is good for, what you get, and how it’s built."
+  description="Website design and build, web applications and custom software, AI, automation and integration, and ongoing support and hosting. What each one is good for, what you get, and how pricing works."
 >
   <section class="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-6 sm:pt-24 lg:px-8">
     <p class="eyebrow"><span class="eyebrow-mark"></span>Services</p>
@@ -72,7 +80,8 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
     </h1>
     <p class="mt-6 text-lg leading-8 text-gray-600">
       Four kinds of work, one way of working. Every project starts with a conversation and a
-      written plan, and every one is built by the same person you planned it with.
+      written plan, and nothing is built until you’ve agreed the scope and the price.
+      {' '}<a href="/process" class="link">How a project runs</a>.
     </p>
     <nav aria-label="On this page" class="mt-10 flex flex-wrap gap-2">
       {
@@ -102,8 +111,11 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
                   {s.title}
                 </h2>
                 <p class="mt-4 text-base leading-7 text-gray-600">{s.summary}</p>
+                <p class="mt-5 text-base font-bold tracking-tight text-gray-900">{s.price}</p>
+                <a href="#pricing" class="link mt-1 inline-block text-theme-sm">How pricing works</a>
               </div>
               <div class="space-y-8">
+                <p class="text-lg leading-8 text-gray-800">{d.problem}</p>
                 <div>
                   <h3 class="text-theme-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Good for</h3>
                   <p class="mt-3 text-base leading-7 text-gray-700">{d.goodFor}</p>
@@ -139,14 +151,25 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { goodFor: string; get: st
         </div>
         <div class="space-y-5 text-base leading-7 text-gray-700">
           <p>
-            Every project is quoted in writing after we’ve talked, as part of the plan. Where
-            the scope is fixed, the price is fixed. Where it genuinely can’t be, we agree a
-            budget and a cadence, and you see what has been spent at every step.
+            <strong class="font-bold text-gray-900">Websites start from $500.</strong> The
+            final figure depends on the number of pages and what the site needs to do, and
+            you’ll have it in writing before any work starts.
           </p>
           <p>
-            Support and hosting is a flat monthly amount agreed up front, sized to the system.
-            There are no lock-in contracts: you own the code, the data and the accounts, and
-            you can take them elsewhere at any time.
+            <strong class="font-bold text-gray-900">Web applications, custom software, AI,
+            automation and integration are priced per project.</strong> The cost depends on
+            the scale and complexity of what is being built, so a published figure would be
+            wrong for most of the people reading it. After a first conversation you receive
+            a written plan with a fixed price for the agreed scope. Where the scope
+            genuinely can’t be fixed up front, we agree a budget and a cadence, and you see
+            what has been spent at every step.
+          </p>
+          <p>
+            <strong class="font-bold text-gray-900">Support and hosting starts from $95 a
+            month for a website.</strong> Support for an application is a flat monthly
+            amount sized to the system and agreed up front. There are no lock-in contracts:
+            you own the code, the data and the accounts, and you can take them elsewhere at
+            any time.
           </p>
           <p>
             If you want a number before a conversation, <a href="/contact" class="link">send a few lines about the project</a>

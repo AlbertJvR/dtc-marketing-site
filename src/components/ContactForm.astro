@@ -105,7 +105,7 @@ const hasTurnstile = Boolean(TURNSTILE_SITE_KEY);
       if (res.ok) {
         form.reset();
         turnstile()?.reset();
-        setStatus('Thanks — your enquiry is in. You’ll hear back from Albert soon.', true);
+        setStatus('Thanks — your enquiry is in. You’ll hear back from us soon.', true);
       } else if (res.status === 429) {
         setStatus('Too many attempts. Please try again in a few minutes.', false);
       } else if (res.status === 403) {

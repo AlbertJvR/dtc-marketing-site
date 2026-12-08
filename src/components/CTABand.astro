@@ -1,5 +1,5 @@
 ---
-import { CTA, FOUNDER } from '@config/site';
+import { CONTACT_EMAIL, CTA } from '@config/site';
 
 /**
  * Closing call-to-action band. Ink panel, one primary button, an email fallback for
@@ -26,8 +26,8 @@ const {
         <a href={CTA.href} class="btn btn-lg w-full bg-white text-gray-900 hover:bg-gray-100 md:w-auto">{CTA.label}</a>
         <p class="text-theme-sm text-gray-400">
           or email{' '}
-          <a href={`mailto:${FOUNDER.email}`} class="font-medium text-white underline decoration-brand-400 decoration-2 underline-offset-4 hover:decoration-brand-300">
-            {FOUNDER.email}
+          <a href={`mailto:${CONTACT_EMAIL}`} class="font-medium text-white underline decoration-brand-400 decoration-2 underline-offset-4 hover:decoration-brand-300">
+            {CONTACT_EMAIL}
           </a>
         </p>
       </div>

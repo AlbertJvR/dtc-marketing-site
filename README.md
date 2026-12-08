@@ -8,11 +8,12 @@ contact form, deployed to **Cloudflare Pages**. Design decisions live in `CLAUDE
 
 | Path | What it is |
 |---|---|
-| `/` | Hero, the four service tiers, how we work, what to expect, Hutvista as featured work, founder block, CTA |
+| `/` | Hero, the four service tiers (with starting price or "Priced per project"), how it works, what you can count on, Hutvista as featured work, CTA |
 | `/services` | One section per tier (`#websites`, `#web-applications`, `#ai-automation`, `#support`) + `#pricing` |
 | `/work` | Case studies — currently `#hutvista` only |
-| `/about` | The founder, how we build, what we build with |
-| `/contact` | Founder block + enquiry form → `POST /api/contact` (Pages Function → Postmark email) |
+| `/about` | What you can hold us to (`#commitments`), the founder (`#founder`), what we build with (`#stack`) |
+| `/process` | How a project runs: five steps, each with what the client leaves with. Not in the header nav; linked from home, services, about, contact and the footer |
+| `/contact` | Enquiries email + enquiry form → `POST /api/contact` (Pages Function → Postmark email) |
 | `404` | `noindex` |
 
 Primary CTA everywhere is **"Start a project"** → `/contact`.
@@ -55,7 +56,7 @@ and `FounderCard` components render a labelled panel otherwise. Drop the files i
 | File | Shows |
 |---|---|
 | `public/images/work/hutvista.png` | Hutvista bookings calendar (light theme, ~1600×1000, no customer data). Used on `/` and `/work`. |
-| `public/images/founder.png` | Square headshot for the founder block (footer, `/about`, `/contact`, `/`). |
+| `public/images/founder.png` | Square headshot for the founder block (`/about` only). |
 | `public/images/og-image.png` | 1200×630 social preview, generated from the logo (paper background, lockup, tagline). |
 
 ## Logo and icons
@@ -72,7 +73,7 @@ regenerate the derived files (a larger mark export, ≥ 512 px tall, would sharp
 | Var | Scope | Purpose |
 |---|---|---|
 | `DTC_SITE_URL` | build | canonical/OG URLs + sitemap (production: `https://deploythecamel.com`, no `www`; must match the `Sitemap:` line in `public/robots.txt`) |
-| `DTC_CONTACT_EMAIL` | build | public email in the founder block (default `enquiries@deploythecamel.com`) |
+| `DTC_CONTACT_EMAIL` | build | public enquiries email shown site-wide (default `enquiries@deploythecamel.com`) |
 | `DTC_TURNSTILE_SITE_KEY` | build | renders Turnstile on the form (optional) |
 | `POSTMARK_SERVER_TOKEN` | **function secret** | send enquiry email (Postmark server API token) |
 | `CONTACT_TO_EMAIL` | function | where enquiries are delivered (`enquiries@deploythecamel.com`) |

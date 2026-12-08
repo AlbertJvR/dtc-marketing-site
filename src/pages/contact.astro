@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ContactForm from '@components/ContactForm.astro';
-import FounderCard from '@components/FounderCard.astro';
+import { CONTACT_EMAIL } from '@config/site';
 ---
 
 <BaseLayout
   path="/contact"
   title="Contact"
-  description="Start a project with Deploy the Camel. Tell us what you’re trying to do and you’ll get a straight answer from the developer who would build it."
+  description="Start a project with Deploy the Camel. Tell us what you’re trying to do and you’ll get a straight answer about whether we can help, and what the next step would be."
 >
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
     <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
@@ -17,20 +17,24 @@ import FounderCard from '@components/FounderCard.astro';
           Tell us what you’re trying to do.
         </h1>
         <p class="mt-5 text-base leading-7 text-gray-600">
-          A few lines is enough. You’ll get a reply from Albert, usually within two working
+          A few lines is enough. You’ll get a reply from us, usually within two working
           days, with an honest view of whether we can help and what the next step would be.
         </p>
 
         <div class="mt-10 border-t border-gray-200 pt-8">
-          <FounderCard variant="full" />
+          <p class="text-theme-sm font-semibold text-gray-900">Prefer email?</p>
+          <p class="mt-1">
+            <a href={`mailto:${CONTACT_EMAIL}`} class="link text-theme-sm">{CONTACT_EMAIL}</a>
+          </p>
         </div>
 
-        <dl class="mt-10 space-y-5 border-t border-gray-200 pt-8 text-theme-sm">
+        <dl class="mt-8 space-y-5 border-t border-gray-200 pt-8 text-theme-sm">
           <div>
             <dt class="font-semibold text-gray-900">What happens next</dt>
             <dd class="mt-1 leading-6 text-gray-600">
               A short call to understand the problem, then a written plan with scope and
               price. No obligation at either step.
+              {' '}<a href="/process" class="link">How a project runs</a>.
             </dd>
           </div>
           <div>

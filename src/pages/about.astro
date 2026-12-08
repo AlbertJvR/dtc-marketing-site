@@ -17,22 +17,27 @@ const STACK = [
   ['Docker', 'Every application ships as a container, so it runs the same on a laptop and in the cloud.'],
 ] as const;
 
-const HOW = [
+/** What a client can hold us to. Each one is a consequence for the client, not a principle. */
+const COMMITMENTS = [
   {
-    title: 'Plan on paper first',
-    body: 'Every piece of work starts as a written plan with the decisions spelled out. Code follows the plan; when the plan changes, the document changes first. It is how a one-person studio ships systems that would normally take a team.',
+    title: 'We’ll tell you if you don’t need us',
+    body: 'If a product you can buy today already does the job, that is what we’ll recommend. Custom software has to earn its cost, and sometimes it doesn’t.',
   },
   {
-    title: 'Only claim what has shipped',
-    body: 'Nothing on this site, or in a proposal, describes something we haven’t actually built and run. If a feature is still an idea, it is called an idea.',
+    title: 'The price is agreed before work starts',
+    body: 'Fixed scope, fixed price, in writing. If something changes along the way, you hear what it costs before we do it, not on the invoice.',
   },
   {
-    title: 'Test what matters',
-    body: 'Automated tests on the business rules and the user journeys, run on every change. Not for coverage numbers, but so that a change made in year three doesn’t break something from year one.',
+    title: 'You see it while it’s being built',
+    body: 'You get working software to try early and often, not a big reveal at the end. A misunderstanding then costs days, not months.',
   },
   {
-    title: 'Hand over properly',
-    body: 'You own the code, the data and the accounts. The documentation is written so another developer could pick it up. We would rather earn the next job than lock you in.',
+    title: 'The unglamorous work is included',
+    body: 'Automated tests, backups and security updates. You only notice them when they’re missing, usually at the worst possible time, so they are part of every build and not an optional extra.',
+  },
+  {
+    title: 'It’s yours',
+    body: 'The code, the data and the accounts are in your name, and the documentation is written so another developer could pick it up. We would rather earn the next job than lock you in.',
   },
 ] as const;
 ---
@@ -40,45 +45,34 @@ const HOW = [
 <BaseLayout
   path="/about"
   title="About"
-  description="Deploy the Camel is a one-person New Zealand software studio founded by Albert Janse v Rensburg. How we work, and what we build with."
+  description="Deploy the Camel is a New Zealand software studio. What you can expect when you work with us, who founded it, and what we build with."
 >
   <section class="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-6 sm:pt-24 lg:px-8">
     <p class="eyebrow"><span class="eyebrow-mark"></span>About</p>
     <h1 class="mt-5 text-title-md font-bold tracking-tight text-gray-900 sm:text-title-lg">
-      A small studio that builds the whole thing.
+      A New Zealand studio that builds the whole thing.
     </h1>
     <p class="mt-6 text-lg leading-8 text-gray-600">
-      Deploy the Camel is the software studio of Albert Janse v Rensburg, based in New
-      Zealand. Projects are planned, built, deployed and supported by the founder, start to
-      finish. That means fewer people to explain things to, and one person who knows the
-      whole system when something needs to change.
+      Deploy the Camel designs, builds, hosts and supports software for New Zealand
+      businesses, from a first website to the system the whole operation runs on. We plan
+      it with you, build it, put it live and look after it, so what we learn about your
+      business at the start is never lost in a hand-off.
     </p>
   </section>
 
-  <section aria-labelledby="founder-heading" class="border-t border-gray-300">
+  <section id="commitments" aria-labelledby="commitments-heading" class="scroll-mt-24 border-t border-gray-300 bg-gray-50">
     <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
       <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-        <h2 id="founder-heading" class="text-title-sm font-bold tracking-tight text-gray-900">The founder</h2>
         <div>
-          <FounderCard variant="full" />
-          <p class="mt-6 text-base leading-7 text-gray-700">
-            Albert designs and builds business software: the back ends, the databases, the
-            sign-in, the user interfaces and the sites in front of them. Hutvista, the camp
-            management product on the <a href="/work" class="link">work page</a>, is his, from the first
-            design document to the production deploys.
+          <h2 id="commitments-heading" class="text-title-sm font-bold tracking-tight text-gray-900">What you can hold us to</h2>
+          <p class="mt-4 text-base leading-7 text-gray-600">
+            Five commitments that apply to every project, whatever its size.
+            {' '}<a href="/process" class="link">How a project runs, step by step</a>.
           </p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="how-heading" class="border-t border-gray-300 bg-gray-50">
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-      <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-        <h2 id="how-heading" class="text-title-sm font-bold tracking-tight text-gray-900">How we build</h2>
         <dl class="divide-y divide-gray-200 border-y border-gray-200">
           {
-            HOW.map((item) => (
+            COMMITMENTS.map((item) => (
               <div class="py-6">
                 <dt class="text-base font-bold tracking-tight text-gray-900">{item.title}</dt>
                 <dd class="mt-2 text-base leading-7 text-gray-600">{item.body}</dd>
@@ -90,7 +84,23 @@ const HOW = [
     </div>
   </section>
 
-  <section id="stack" aria-labelledby="stack-heading" class="scroll-mt-24 border-t border-gray-300">
+  <section id="founder" aria-labelledby="founder-heading" class="scroll-mt-24 border-t border-gray-300">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <h2 id="founder-heading" class="text-title-sm font-bold tracking-tight text-gray-900">The founder</h2>
+        <div>
+          <FounderCard />
+          <p class="mt-6 text-base leading-7 text-gray-700">
+            Deploy the Camel was founded by Albert Janse v Rensburg, a software engineer who
+            leads the design and build of our projects, including Hutvista, the camp
+            management product on the <a href="/work" class="link">work page</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" aria-labelledby="stack-heading" class="scroll-mt-24 border-t border-gray-300 bg-gray-50">
     <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
       <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div>
