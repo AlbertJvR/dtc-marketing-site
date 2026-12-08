@@ -36,7 +36,7 @@ export const SERVICES = [
   {
     id: 'websites',
     title: 'Website design and build',
-    summary: 'Be found, look credible and turn visitors into enquiries, with a site that’s fast, easy to update and built to last.',
+    summary: 'Be found, look credible and turn visitors into enquiries, with a site that’s fast, dependable and built to last.',
     price: 'From $500',
   },
   {

@@ -118,6 +118,11 @@ This file is the design record. Add new decisions here; do not create separate p
     of the data and help move the system to hosting of their choice. Paid third-party
     services a system depends on (email sending, AI providers) are not mentioned on the
     site; who holds those accounts is settled per project in the written plan.
+17. **Client self-editing is an option, never a default promise** (2026-12-09). Astro sites
+    have no built-in editor; content lives in the source. Copy must not say or imply that
+    clients can edit their own site. Changes are made by us (the support plan's included
+    hour) unless the client opts for a CMS, which is offered as an add-on per project and
+    described on the site only as an optional "editing login". No CMS product is named.
 
 ## Working rules
 
