@@ -13,8 +13,9 @@ This file is the design record. Add new decisions here; do not create separate p
 
 1. **Stack** — same as the Hutvista marketing site: Astro 7 static, Tailwind CSS v4
    (CSS-first tokens in `src/styles/global.css`), self-hosted variable font, `@astrojs/sitemap`,
-   ESLint flat config, strict TS with `@components/* @layouts/* @config/*` aliases, Node 22.12
-   (`.nvmrc`), Cloudflare Pages + Pages Functions. Zero JS framework; the only client scripts
+   ESLint flat config, strict TS with `@components/* @layouts/* @config/*` aliases, Node 24.22.2
+   (`.nvmrc`; Astro 7.4+ needs ≥ 22.23.4, and 24.22.2 is the pin Cloudflare's build image
+   is known to install for the Hutvista site), Cloudflare Pages + Pages Functions. Zero JS framework; the only client scripts
    are the mobile menu and the contact form submit.
 2. **Env prefix is `DTC_`** (`DTC_SITE_URL`, `DTC_CONTACT_EMAIL`, `DTC_TURNSTILE_SITE_KEY`).
    Function secrets are unprefixed and read from `context.env` only.
