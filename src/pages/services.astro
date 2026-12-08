@@ -66,6 +66,11 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { problem: string; goodFor
     example: 'Say a routine update breaks something on a Friday. We notice, fix it, and tell you what changed, and you never had to go looking for a developer who knows the system.',
   },
 };
+
+/** The page's numbered sections, in order: the four tiers, then pricing as 05. */
+const PRICING = { id: 'pricing', title: 'How pricing works' } as const;
+const SECTIONS = [...SERVICES.map((s) => ({ id: s.id, title: s.title })), PRICING];
+const pricingNumber = String(SECTIONS.length).padStart(2, '0');
 ---
 
 <BaseLayout
@@ -83,18 +88,19 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { problem: string; goodFor
       written plan, and nothing is built until you’ve agreed the scope and the price.
       {' '}<a href="/process" class="link">How a project runs</a>.
     </p>
-    <nav aria-label="On this page" class="mt-10 flex flex-wrap gap-2">
-      {
-        SERVICES.map((s, i) => (
-          <a href={`#${s.id}`} class="rounded-full border border-gray-300 bg-white px-4 py-1.5 text-theme-sm font-medium text-gray-800 hover:border-gray-900">
-            <span class="mr-1.5 text-brand-600">{String(i + 1).padStart(2, '0')}</span>
-            {s.title}
-          </a>
-        ))
-      }
-      <a href="#pricing" class="rounded-full border border-gray-300 bg-white px-4 py-1.5 text-theme-sm font-medium text-gray-800 hover:border-gray-900">
-        How pricing works
-      </a>
+    <nav aria-label="On this page" class="mt-12">
+      <ul class="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          SECTIONS.map((item, i) => (
+            <li>
+              <a href={`#${item.id}`} class="group block h-full border-t border-gray-300 pt-3 transition hover:border-gray-900">
+                <span class="block text-theme-sm font-semibold tabular-nums text-brand-600">{String(i + 1).padStart(2, '0')}</span>
+                <span class="mt-1 block text-theme-sm font-semibold leading-6 text-gray-900">{item.title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </nav>
   </section>
 
@@ -145,8 +151,9 @@ const DETAIL: Record<(typeof SERVICES)[number]['id'], { problem: string; goodFor
     <section id="pricing" aria-labelledby="pricing-heading" class="scroll-mt-24 border-t border-gray-300 py-14 sm:py-16">
       <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div>
-          <h2 id="pricing-heading" class="text-title-sm font-bold tracking-tight text-gray-900 sm:text-title-md">
-            How pricing works
+          <span class="text-theme-sm font-semibold tabular-nums text-brand-600">{pricingNumber}</span>
+          <h2 id="pricing-heading" class="mt-3 text-title-sm font-bold tracking-tight text-gray-900 sm:text-title-md">
+            {PRICING.title}
           </h2>
         </div>
         <div class="space-y-5 text-base leading-7 text-gray-700">
