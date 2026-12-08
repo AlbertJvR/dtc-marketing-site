@@ -105,9 +105,9 @@ This file is the design record. Add new decisions here; do not create separate p
     plan includes up to one hour of small changes a month. Typical website: three to four
     weeks from content being ready, always with the caveat that timing depends on scope and
     availability and is confirmed in the written plan. Every project has a short written
-    agreement plus the project plan. **New Zealand clients only.** We write website wording
-    from the client's facts; logos are better supplied by the client (we can do a simple
-    one). **Not GST-registered** as of 2026-12-08: prices are stated as-is with no GST
+    agreement plus the project plan. **New Zealand clients only.** Website wording (site
+    copy) and logos are supplied by the client; we can help shape a draft or do a simple
+    logo, but never present either as a service we lead with. **Not GST-registered** as of 2026-12-08: prices are stated as-is with no GST
     wording; when that changes, add "+ GST" to `price` in `SERVICES`, `/services#pricing`
     and `/faq`.
 
