@@ -105,8 +105,9 @@ The contact form fails silently to send if Postmark isn't set up:
 
 1. **Pages → Create → Connect to Git →** this repo.
 2. **Root directory:** `/` · **Build command:** `npm install && npm run build` · **Output:** `dist`.
-   Node ≥ 22.12 is pinned by `.nvmrc`, which Pages reads automatically (fallback: a
-   `NODE_VERSION=22.12.0` env var).
+   The build needs **Node ≥ 22.23.4** (Astro 7.4+ refuses older versions). `.nvmrc` pins
+   **24.22.2** (Node 24 LTS, the same pin as the Hutvista marketing site), which Pages reads
+   automatically (fallback: a `NODE_VERSION=24.22.2` env var).
 3. **Environment variables** — add to both **Production** and **Preview** (see table above):
    - Build vars: `DTC_SITE_URL`, optional `DTC_CONTACT_EMAIL`, optional `DTC_TURNSTILE_SITE_KEY`.
    - Function vars: `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, optional `POSTMARK_MESSAGE_STREAM`.
