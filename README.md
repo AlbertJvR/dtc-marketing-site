@@ -57,7 +57,6 @@ and `FounderCard` components render a labelled panel otherwise. Drop the files i
 | File | Shows |
 |---|---|
 | `public/images/work/hutvista.png` | Hutvista bookings calendar (light theme, ~1600×1000, no customer data). Used on `/` and `/work`. |
-| `public/images/founder.png` | Square headshot for the founder block (`/about` only). |
 | `public/images/og-image.png` | 1200×630 social preview, generated from the logo (paper background, lockup, tagline). |
 
 ## Logo and icons
@@ -137,7 +136,6 @@ Every push to the production branch auto-deploys. Roll back via Pages → Deploy
 |---|---|
 | Postmark | create server, verify `deploythecamel.com` sender; set the three function vars + secret |
 | Cloudflare Pages | `DTC_SITE_URL`, custom domain, `www` redirect |
-| `public/images/founder.png` | add the headshot |
 | `public/images/work/hutvista.png` | add a real Hutvista screenshot |
 | `/contact` copy | "usually within two working days" — adjust if that's not the promise you want to make |
 

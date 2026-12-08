@@ -71,7 +71,7 @@ This file is the design record. Add new decisions here; do not create separate p
    enquiries email only. Postmark sender/domain is set up by the user later.
 10. **Images** — `ImageSlot` renders a labelled placeholder until the real file exists in
     `public/`. Never mock up UI or use stock art. Expected files: `images/work/hutvista.png`
-    (bookings calendar, light theme, no customer data), `images/founder.png` (square headshot).
+    (bookings calendar, light theme, no customer data), No founder photo (removed 2026-12-09 at the user's request; do not add a headshot slot back).
 11. **Tech names stay off the marketing copy** (2026-10-28). Home, services and the tier
     summaries talk about problems and outcomes only. Technology is named in exactly two
     places: `/about#stack` ("What we build with", framed as optional reading for the client's
@@ -87,8 +87,7 @@ This file is the design record. Add new decisions here; do not create separate p
 
 13. **Voice: the studio, not the founder** (2026-12-08). The site speaks as "we", with the
     work and the client's outcome as the subject. The founder is named in exactly one
-    place: the founder section on `/about` (`FounderCard`, headshot slot at
-    `public/images/founder.png`, two plain sentences) plus the home page's JSON-LD. No
+    place: the founder section on `/about` (`FounderCard`: name, role and email, no photo; two plain sentences) plus the home page's JSON-LD. No
     "one person", "the developer", "the founder" or the founder's name anywhere else, and
     no founder card on the home page, `/contact` or the footer. "We" must never imply a
     head count or a team that doesn't exist. Reason: the user builds everything today but

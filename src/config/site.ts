@@ -93,12 +93,10 @@ export const PROCESS = [
 
 /**
  * The founder, shown once, on /about (and named in the home page's structured data).
- * The rest of the site speaks as the studio. A labelled placeholder renders until the
- * headshot exists at `photo`.
+ * The rest of the site speaks as the studio. No photo.
  */
 export const FOUNDER = {
   name: 'Albert Janse v Rensburg',
   role: 'Founder, Deploy the Camel',
   email: CONTACT_EMAIL,
-  photo: '/images/founder.png',
 } as const;
